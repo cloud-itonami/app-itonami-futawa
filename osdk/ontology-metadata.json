@@ -2,8 +2,8 @@
   "actionTypes": {
     "approve-silen-review": {
       "apiName": "approve-silen-review",
-      "description": "Approves a silen mobility review when noise and compliance thresholds are met.",
-      "displayName": "Approve Silen Review",
+      "description": "Approves a silen mobility review, setting compliance status and recording the reviewing authority.",
+      "displayName": "Approve Silen Mobility Review",
       "operations": [
         {
           "objectTypeApiName": "SilenMobilityReview",
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complianceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ComplianceScore",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -91,31 +118,31 @@
             }
           }
         },
-        "isCompliant": {
+        "isApproved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCompliant",
-          "required": true,
+          "displayName": "IsApproved",
+          "required": false,
           "typeClasses": []
         },
-        "noiseDbRating": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "NoiseDbRating",
-          "required": true,
-          "typeClasses": []
-        },
-        "reviewId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "reviewStatus": {
@@ -134,6 +161,15 @@
           "description": "",
           "displayName": "ReviewedAt",
           "required": false,
+          "typeClasses": []
+        },
+        "reviewerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +196,7 @@
     },
     "catalog-new-part": {
       "apiName": "catalog-new-part",
-      "description": "Adds a new part or sub-assembly to the futawa parts catalog with weight and sourcing metadata.",
+      "description": "Adds a new component or subassembly to the parts catalog with weight and specification data.",
       "displayName": "Catalog New Part",
       "operations": [
         {
@@ -169,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "catalogedAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,6 +241,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -258,39 +312,57 @@
             }
           }
         },
-        "isStockItem": {
+        "isCataloged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsStockItem",
-          "required": true,
+          "displayName": "IsCataloged",
+          "required": false,
           "typeClasses": []
         },
-        "partId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PartId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "partName": {
+        "partDescription": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PartName",
+          "displayName": "PartDescription",
           "required": true,
           "typeClasses": []
         },
-        "unitWeightGrams": {
+        "partNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PartNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "unitWeightKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "UnitWeightGrams",
+          "displayName": "UnitWeightKg",
           "required": true,
           "typeClasses": []
         },
@@ -318,7 +390,7 @@
     },
     "register-build-cell": {
       "apiName": "register-build-cell",
-      "description": "Registers a new manufacturing cell in the assembly pipeline with sequence ordering and calibration metadata.",
+      "description": "Registers a new manufacturing cell in the production pipeline with calibration and throughput parameters.",
       "displayName": "Register Build Cell",
       "operations": [
         {
@@ -327,13 +399,13 @@
         }
       ],
       "parameters": {
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "cellName": {
@@ -342,6 +414,15 @@
           },
           "description": "",
           "displayName": "CellName",
+          "required": true,
+          "typeClasses": []
+        },
+        "cellSequence": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CellSequence",
           "required": true,
           "typeClasses": []
         },
@@ -360,6 +441,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -425,12 +515,12 @@
             }
           }
         },
-        "isActive": {
+        "isOperational": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsOperational",
           "required": true,
           "typeClasses": []
         },
@@ -443,22 +533,31 @@
           "required": false,
           "typeClasses": []
         },
-        "partId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PartId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sequenceOrder": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SequenceOrder",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "throughputRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ThroughputRate",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -485,7 +584,7 @@
     },
     "release-vehicle-lot": {
       "apiName": "release-vehicle-lot",
-      "description": "Marks a vehicle lot as released for delivery after all attestation and review gates have passed.",
+      "description": "Releases a completed vehicle lot for distribution after all attestations and reviews are satisfied.",
       "displayName": "Release Vehicle Lot",
       "operations": [
         {
@@ -494,12 +593,12 @@
         }
       ],
       "parameters": {
-        "cellId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CellId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -518,7 +617,7 @@
           },
           "description": "",
           "displayName": "DisplacementCc",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -527,6 +626,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -601,31 +709,22 @@
           "required": true,
           "typeClasses": []
         },
-        "lexiconId": {
+        "lotNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LexiconId",
+          "displayName": "LotNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
-          "typeClasses": []
-        },
-        "lotId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "LotId",
-          "required": true,
-          "typeClasses": []
-        },
-        "lotSize": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "LotSize",
-          "required": true,
           "typeClasses": []
         },
         "releasedAt": {
@@ -637,13 +736,22 @@
           "required": false,
           "typeClasses": []
         },
-        "reviewId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ReviewId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "unitCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "UnitCount",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -670,7 +778,7 @@
     },
     "seal-provenance-binder": {
       "apiName": "seal-provenance-binder",
-      "description": "Seals a provenance binder for immutability, anchoring it to a DID and marking it cryptographically verified.",
+      "description": "Seals the provenance binder, computing the SHA-256 digest and marking the record as immutable.",
       "displayName": "Seal Provenance Binder",
       "operations": [
         {
@@ -679,22 +787,31 @@
         }
       ],
       "parameters": {
-        "binderId": {
+        "binderDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BinderId",
+          "displayName": "BinderDigest",
           "required": true,
           "typeClasses": []
         },
-        "chainDepth": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "chainLength": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ChainDepth",
-          "required": true,
+          "displayName": "ChainLength",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -706,21 +823,21 @@
           "required": true,
           "typeClasses": []
         },
-        "didAnchor": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DidAnchor",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -786,21 +903,30 @@
             }
           }
         },
-        "isVerified": {
+        "isSealed": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsVerified",
+          "displayName": "IsSealed",
           "required": true,
           "typeClasses": []
         },
-        "lotId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LotId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -838,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-futawa under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AttestationLexicon": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -957,11 +1075,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "governedLots",
-          "cardinality": "MANY",
-          "displayName": "governedLots",
-          "linkTypeRid": "ri.AttestationLexicon.lexicon-governs-lot.VehicleLot",
-          "objectTypeApiName": "VehicleLot",
+          "apiName": "producingCells",
+          "cardinality": "ONE",
+          "displayName": "producingCells",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.MotoBuildCell.cell-produces-attestation.AttestationLexicon",
+          "objectTypeApiName": "MotoBuildCell",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "bindingBinder",
+          "cardinality": "ONE",
+          "displayName": "bindingBinder",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProvenanceBinder.binder-binds-lexicon.AttestationLexicon",
+          "objectTypeApiName": "ProvenanceBinder",
           "status": "ACTIVE"
         }
       ],
@@ -969,7 +1097,7 @@
         "aliases": [],
         "apiName": "AttestationLexicon",
         "datasources": [],
-        "description": "A Kotoba S-form lexicon definition governing a specific attestation type (engine, frame, paint, electrical, vehicle lot, test record, silen mobility review).",
+        "description": "A lexicon entry that defines and validates a specific attestation type (engine, frame, paint, electrical, vehicle lot) used in the manufacturing quality assurance process.",
         "displayName": "Attestation Lexicon",
         "icon": {
           "color": "#2D72D2",
@@ -977,8 +1105,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "lexiconId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AttestationLexicon.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -997,6 +1137,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.AttestationLexicon.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.AttestationLexicon.entityId",
             "status": {
               "type": "active"
             },
@@ -1027,24 +1179,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isImmutable": {
+          "isWireMirrored": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsImmutable",
-            "rid": "ri.AttestationLexicon.isImmutable",
+            "displayName": "IsWireMirrored",
+            "rid": "ri.AttestationLexicon.isWireMirrored",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lexiconId": {
+          "lastValidated": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "LexiconId",
-            "rid": "ri.AttestationLexicon.lexiconId",
+            "displayName": "LastValidated",
+            "rid": "ri.AttestationLexicon.lastValidated",
             "status": {
               "type": "active"
             },
@@ -1063,12 +1215,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "schemaVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SchemaVersion",
-            "rid": "ri.AttestationLexicon.schemaVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AttestationLexicon.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AttestationLexicon.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1099,12 +1263,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "wireFormat": {
+          "wireSchemaVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "WireFormat",
-            "rid": "ri.AttestationLexicon.wireFormat",
+            "displayName": "WireSchemaVersion",
+            "rid": "ri.AttestationLexicon.wireSchemaVersion",
             "status": {
               "type": "active"
             },
@@ -1114,14 +1278,14 @@
         },
         "rid": "ri.AttestationLexicon",
         "status": "ACTIVE",
-        "titleProperty": "lexiconId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MotoBuildCell": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1130,20 +1294,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedLots",
+          "apiName": "producedAttestations",
           "cardinality": "MANY",
-          "displayName": "producedLots",
-          "linkTypeRid": "ri.MotoBuildCell.cell-produces-lot.VehicleLot",
-          "objectTypeApiName": "VehicleLot",
+          "displayName": "producedAttestations",
+          "linkTypeRid": "ri.MotoBuildCell.cell-produces-attestation.AttestationLexicon",
+          "objectTypeApiName": "AttestationLexicon",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourcePart",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "sourcePart",
-          "foreignKeyPropertyApiName": "partId",
-          "linkTypeRid": "ri.PartsCatalogEntry.catalog-part-feeds-cell.MotoBuildCell",
-          "objectTypeApiName": "PartsCatalogEntry",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.futawa-moto-manufacturing-to-repository-anchor.MotoBuildCell",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.futawa-moto-manufacturing-to-canonical-parent.MotoBuildCell",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1151,22 +1324,22 @@
         "aliases": [],
         "apiName": "MotoBuildCell",
         "datasources": [],
-        "description": "A named production cell in the motorcycle assembly pipeline (frame welding, drivetrain, electrical harness, suspension/brake, paint, final assembly, dyno/road test).",
-        "displayName": "Manufacturing Cell",
+        "description": "A manufacturing cell representing a discrete assembly stage in the motorcycle production pipeline, from frame welding through final assembly and dyno/road testing.",
+        "displayName": "Motorcycle Build Cell",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "cellId",
+        "primaryKey": "entityId",
         "properties": {
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.MotoBuildCell.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MotoBuildCell.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1179,6 +1352,18 @@
             },
             "displayName": "CellName",
             "rid": "ri.MotoBuildCell.cellName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cellSequence": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "CellSequence",
+            "rid": "ri.MotoBuildCell.cellSequence",
             "status": {
               "type": "active"
             },
@@ -1209,6 +1394,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MotoBuildCell.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1233,12 +1430,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isOperational": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.MotoBuildCell.isActive",
+            "displayName": "IsOperational",
+            "rid": "ri.MotoBuildCell.isOperational",
             "status": {
               "type": "active"
             },
@@ -1257,24 +1454,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "partId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PartId",
-            "rid": "ri.MotoBuildCell.partId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MotoBuildCell.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sequenceOrder": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SequenceOrder",
-            "rid": "ri.MotoBuildCell.sequenceOrder",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MotoBuildCell.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "throughputRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ThroughputRate",
+            "rid": "ri.MotoBuildCell.throughputRate",
             "status": {
               "type": "active"
             },
@@ -1308,14 +1517,14 @@
         },
         "rid": "ri.MotoBuildCell",
         "status": "ACTIVE",
-        "titleProperty": "cellId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PartsCatalogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1324,11 +1533,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "feedsCells",
-          "cardinality": "MANY",
-          "displayName": "feedsCells",
-          "linkTypeRid": "ri.PartsCatalogEntry.catalog-part-feeds-cell.MotoBuildCell",
-          "objectTypeApiName": "MotoBuildCell",
+          "apiName": "bindingBinder",
+          "cardinality": "ONE",
+          "displayName": "bindingBinder",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ProvenanceBinder.binder-binds-part.PartsCatalogEntry",
+          "objectTypeApiName": "ProvenanceBinder",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "containingLot",
+          "cardinality": "ONE",
+          "displayName": "containingLot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VehicleLot.lot-contains-parts.PartsCatalogEntry",
+          "objectTypeApiName": "VehicleLot",
           "status": "ACTIVE"
         }
       ],
@@ -1336,7 +1555,7 @@
         "aliases": [],
         "apiName": "PartsCatalogEntry",
         "datasources": [],
-        "description": "A single part or sub-assembly record in the futawa parts catalog with sourcing and specification metadata.",
+        "description": "A catalog entry for a motorcycle component or subassembly, tracking provenance, specifications, and supply chain status.",
         "displayName": "Parts Catalog Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1344,8 +1563,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "partId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PartsCatalogEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "catalogedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1382,6 +1613,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.PartsCatalogEntry.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1406,48 +1649,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isStockItem": {
+          "isCataloged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsStockItem",
-            "rid": "ri.PartsCatalogEntry.isStockItem",
+            "displayName": "IsCataloged",
+            "rid": "ri.PartsCatalogEntry.isCataloged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "partId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PartId",
-            "rid": "ri.PartsCatalogEntry.partId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PartsCatalogEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "partName": {
+          "partDescription": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PartName",
-            "rid": "ri.PartsCatalogEntry.partName",
+            "displayName": "PartDescription",
+            "rid": "ri.PartsCatalogEntry.partDescription",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitWeightGrams": {
+          "partNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PartNumber",
+            "rid": "ri.PartsCatalogEntry.partNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PartsCatalogEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unitWeightKg": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "UnitWeightGrams",
-            "rid": "ri.PartsCatalogEntry.unitWeightGrams",
+            "displayName": "UnitWeightKg",
+            "rid": "ri.PartsCatalogEntry.unitWeightKg",
             "status": {
               "type": "active"
             },
@@ -1481,14 +1748,14 @@
         },
         "rid": "ri.PartsCatalogEntry",
         "status": "ACTIVE",
-        "titleProperty": "partId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ProvenanceBinder": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1497,12 +1764,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "boundLot",
-          "cardinality": "ONE",
-          "displayName": "boundLot",
-          "foreignKeyPropertyApiName": "lotId",
-          "linkTypeRid": "ri.VehicleLot.lot-binds-provenance.ProvenanceBinder",
-          "objectTypeApiName": "VehicleLot",
+          "apiName": "boundLexicons",
+          "cardinality": "MANY",
+          "displayName": "boundLexicons",
+          "linkTypeRid": "ri.ProvenanceBinder.binder-binds-lexicon.AttestationLexicon",
+          "objectTypeApiName": "AttestationLexicon",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "boundParts",
+          "cardinality": "MANY",
+          "displayName": "boundParts",
+          "linkTypeRid": "ri.ProvenanceBinder.binder-binds-part.PartsCatalogEntry",
+          "objectTypeApiName": "PartsCatalogEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1510,7 +1784,7 @@
         "aliases": [],
         "apiName": "ProvenanceBinder",
         "datasources": [],
-        "description": "A provenance record that chains attestation artifacts across manufacturing cells for traceability.",
+        "description": "A sealed provenance record that binds attestation lexicons, parts catalog entries, and build cell outputs into a verifiable chain of custody for a manufactured motorcycle.",
         "displayName": "Provenance Binder",
         "icon": {
           "color": "#2D72D2",
@@ -1518,26 +1792,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "binderId",
+        "primaryKey": "entityId",
         "properties": {
-          "binderId": {
+          "binderDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BinderId",
-            "rid": "ri.ProvenanceBinder.binderId",
+            "displayName": "BinderDigest",
+            "rid": "ri.ProvenanceBinder.binderDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chainDepth": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProvenanceBinder.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "chainLength": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ChainDepth",
-            "rid": "ri.ProvenanceBinder.chainDepth",
+            "displayName": "ChainLength",
+            "rid": "ri.ProvenanceBinder.chainLength",
             "status": {
               "type": "active"
             },
@@ -1556,24 +1842,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "didAnchor": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DidAnchor",
-            "rid": "ri.ProvenanceBinder.didAnchor",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ProvenanceBinder.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.ProvenanceBinder.entityId",
             "status": {
               "type": "active"
             },
@@ -1604,24 +1890,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "isSealed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.ProvenanceBinder.isVerified",
+            "displayName": "IsSealed",
+            "rid": "ri.ProvenanceBinder.isSealed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lotId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LotId",
-            "rid": "ri.ProvenanceBinder.lotId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProvenanceBinder.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProvenanceBinder.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1667,14 +1965,14 @@
         },
         "rid": "ri.ProvenanceBinder",
         "status": "ACTIVE",
-        "titleProperty": "binderId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SilenMobilityReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1683,10 +1981,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "certifiedLots",
+          "apiName": "coveredLots",
           "cardinality": "MANY",
-          "displayName": "certifiedLots",
-          "linkTypeRid": "ri.SilenMobilityReview.review-certifies-lot.VehicleLot",
+          "displayName": "coveredLots",
+          "linkTypeRid": "ri.SilenMobilityReview.review-covers-lot.VehicleLot",
           "objectTypeApiName": "VehicleLot",
           "status": "ACTIVE"
         }
@@ -1695,7 +1993,7 @@
         "aliases": [],
         "apiName": "SilenMobilityReview",
         "datasources": [],
-        "description": "A regulatory or internal review record for silen (silent/low-noise) mobility compliance of a motorcycle model.",
+        "description": "A governance review record for adherent personal mobility compliance, evaluating whether a motorcycle design meets Tier-B regulatory and safety standards.",
         "displayName": "Silen Mobility Review",
         "icon": {
           "color": "#2D72D2",
@@ -1703,8 +2001,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "reviewId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenMobilityReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complianceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ComplianceScore",
+            "rid": "ri.SilenMobilityReview.complianceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1723,6 +2045,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SilenMobilityReview.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SilenMobilityReview.entityId",
             "status": {
               "type": "active"
             },
@@ -1753,36 +2087,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompliant": {
+          "isApproved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCompliant",
-            "rid": "ri.SilenMobilityReview.isCompliant",
+            "displayName": "IsApproved",
+            "rid": "ri.SilenMobilityReview.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "noiseDbRating": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "NoiseDbRating",
-            "rid": "ri.SilenMobilityReview.noiseDbRating",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "reviewId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.SilenMobilityReview.reviewId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenMobilityReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenMobilityReview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1807,6 +2141,18 @@
             },
             "displayName": "ReviewedAt",
             "rid": "ri.SilenMobilityReview.reviewedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerId",
+            "rid": "ri.SilenMobilityReview.reviewerId",
             "status": {
               "type": "active"
             },
@@ -1840,14 +2186,14 @@
         },
         "rid": "ri.SilenMobilityReview",
         "status": "ACTIVE",
-        "titleProperty": "reviewId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "VehicleLot": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1856,38 +2202,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingCell",
+          "apiName": "reviewingRecord",
           "cardinality": "ONE",
-          "displayName": "producingCell",
-          "foreignKeyPropertyApiName": "cellId",
-          "linkTypeRid": "ri.MotoBuildCell.cell-produces-lot.VehicleLot",
-          "objectTypeApiName": "MotoBuildCell",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "provenanceBinders",
-          "cardinality": "MANY",
-          "displayName": "provenanceBinders",
-          "linkTypeRid": "ri.VehicleLot.lot-binds-provenance.ProvenanceBinder",
-          "objectTypeApiName": "ProvenanceBinder",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "governingLexicon",
-          "cardinality": "ONE",
-          "displayName": "governingLexicon",
-          "foreignKeyPropertyApiName": "lexiconId",
-          "linkTypeRid": "ri.AttestationLexicon.lexicon-governs-lot.VehicleLot",
-          "objectTypeApiName": "AttestationLexicon",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "certifyingReview",
-          "cardinality": "ONE",
-          "displayName": "certifyingReview",
-          "foreignKeyPropertyApiName": "reviewId",
-          "linkTypeRid": "ri.SilenMobilityReview.review-certifies-lot.VehicleLot",
+          "displayName": "reviewingRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SilenMobilityReview.review-covers-lot.VehicleLot",
           "objectTypeApiName": "SilenMobilityReview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "containedParts",
+          "cardinality": "MANY",
+          "displayName": "containedParts",
+          "linkTypeRid": "ri.VehicleLot.lot-contains-parts.PartsCatalogEntry",
+          "objectTypeApiName": "PartsCatalogEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1895,7 +2223,7 @@
         "aliases": [],
         "apiName": "VehicleLot",
         "datasources": [],
-        "description": "A production lot of motorcycles sharing a common build configuration and attestation bundle.",
+        "description": "A production lot of motorcycles that have completed manufacturing, passed attestation, and are eligible for release to distribution.",
         "displayName": "Vehicle Lot",
         "icon": {
           "color": "#2D72D2",
@@ -1903,14 +2231,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "lotId",
+        "primaryKey": "entityId",
         "properties": {
-          "cellId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CellId",
-            "rid": "ri.VehicleLot.cellId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VehicleLot.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1953,6 +2281,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.VehicleLot.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1989,36 +2329,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lexiconId": {
+          "lotNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LexiconId",
-            "rid": "ri.VehicleLot.lexiconId",
+            "displayName": "LotNumber",
+            "rid": "ri.VehicleLot.lotNumber",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lotId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LotId",
-            "rid": "ri.VehicleLot.lotId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lotSize": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "LotSize",
-            "rid": "ri.VehicleLot.lotSize",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VehicleLot.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2037,12 +2365,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReviewId",
-            "rid": "ri.VehicleLot.reviewId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VehicleLot.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unitCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "UnitCount",
+            "rid": "ri.VehicleLot.unitCount",
             "status": {
               "type": "active"
             },
@@ -2076,57 +2416,179 @@
         },
         "rid": "ri.VehicleLot",
         "status": "ACTIVE",
-        "titleProperty": "lotId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "futawaMotoManufacturingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "futawaMotoManufacturingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.futawa-moto-manufacturing-to-repository-anchor.MotoBuildCell",
+          "objectTypeApiName": "MotoBuildCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "futawaMotoManufacturingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "futawaMotoManufacturingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.futawa-moto-manufacturing-to-canonical-parent.MotoBuildCell",
+          "objectTypeApiName": "MotoBuildCell",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiFutawa",
-    "description": "Tier-B small-displacement motorcycle manufacturing ontology covering frame-to-dyno production cells, attestation lexicons, parts catalog, and silen mobility review workflows.",
+    "description": "Tier-B small-displacement motorcycle manufacturing ontology governing build cells, attestation lexicons, parts catalog, provenance binders, silen mobility reviews, and vehicle lot releases.",
     "displayName": "Futawa Motorcycle Manufacturing Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-futawa-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

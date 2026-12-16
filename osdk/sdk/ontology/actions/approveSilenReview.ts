@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveSilenReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    complianceScore: {
+      displayName: 'ComplianceScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +34,12 @@ export namespace approveSilenReview {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -35,17 +53,23 @@ export namespace approveSilenReview {
       nullable: false;
       type: 'string';
     };
-    isCompliant: {
-      displayName: 'IsCompliant';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    noiseDbRating: {
-      displayName: 'NoiseDbRating';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     reviewedAt: {
       displayName: 'ReviewedAt';
@@ -53,8 +77,8 @@ export namespace approveSilenReview {
       nullable: true;
       type: 'timestamp';
     };
-    reviewId: {
-      displayName: 'ReviewId';
+    reviewerId: {
+      displayName: 'ReviewerId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,24 +104,32 @@ export namespace approveSilenReview {
   };
 
   /**
-   * Approves a silen mobility review when noise and compliance thresholds are met.
+   * Approves a silen mobility review, setting compliance status and recording the reviewing authority.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly complianceScore: ActionParam.PrimitiveType<'double'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompliant: ActionParam.PrimitiveType<'boolean'>;
+    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly noiseDbRating: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly reviewId: ActionParam.PrimitiveType<'string'>;
+    readonly reviewerId: ActionParam.PrimitiveType<'string'>;
 
     readonly reviewStatus: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +141,7 @@ export namespace approveSilenReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approves a silen mobility review when noise and compliance thresholds are met.
+     * Approves a silen mobility review, setting compliance status and recording the reviewing authority.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveSilenReview.Params,
@@ -124,20 +156,24 @@ export namespace approveSilenReview {
 }
 
 /**
- * Approves a silen mobility review when noise and compliance thresholds are met.
+ * Approves a silen mobility review, setting compliance status and recording the reviewing authority.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} complianceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isCompliant
- * @param {ActionParam.PrimitiveType<"double">} noiseDbRating
+ * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
- * @param {ActionParam.PrimitiveType<"string">} reviewId
+ * @param {ActionParam.PrimitiveType<"string">} reviewerId
  * @param {ActionParam.PrimitiveType<"string">} reviewStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,8 +181,8 @@ export namespace approveSilenReview {
 export interface approveSilenReview extends ActionDefinition<approveSilenReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveSilenReview';
-    description: 'Approves a silen mobility review when noise and compliance thresholds are met.';
-    displayName: 'Approve Silen Review';
+    description: 'Approves a silen mobility review, setting compliance status and recording the reviewing authority.';
+    displayName: 'Approve Silen Mobility Review';
     modifiedEntities: {
       SilenMobilityReview: {
         created: true;

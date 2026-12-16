@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VehicleLot } from './VehicleLot.js';
+import type { MotoBuildCell } from './MotoBuildCell.js';
+import type { ProvenanceBinder } from './ProvenanceBinder.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,33 @@ import type {
 
 export namespace AttestationLexicon {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isImmutable'
-    | 'lexiconId'
+    | 'isWireMirrored'
+    | 'lastValidated'
     | 'lexiconName'
-    | 'schemaVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'wireFormat';
+    | 'wireSchemaVersion';
 
   export interface Links {
-    readonly governedLots: VehicleLot.ObjectSet;
+    readonly bindingBinder: $SingleLinkAccessor<ProvenanceBinder>;
+    readonly producingCells: $SingleLinkAccessor<MotoBuildCell>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +60,12 @@ export namespace AttestationLexicon {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -61,15 +78,15 @@ export namespace AttestationLexicon {
     /**
      *   property status: active
      *
-     *   display name: 'IsImmutable'
+     *   display name: 'IsWireMirrored'
      */
-    readonly isImmutable: $PropType['boolean'] | undefined;
+    readonly isWireMirrored: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LexiconId'
+     *   display name: 'LastValidated'
      */
-    readonly lexiconId: $PropType['string'];
+    readonly lastValidated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +96,15 @@ export namespace AttestationLexicon {
     /**
      *   property status: active
      *
-     *   display name: 'SchemaVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly schemaVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,9 +120,9 @@ export namespace AttestationLexicon {
     /**
      *   property status: active
      *
-     *   display name: 'WireFormat'
+     *   display name: 'WireSchemaVersion'
      */
-    readonly wireFormat: $PropType['string'] | undefined;
+    readonly wireSchemaVersion: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -121,16 +144,16 @@ export interface AttestationLexicon extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'AttestationLexicon';
-  primaryKeyApiName: 'lexiconId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: AttestationLexicon.ObjectSet;
     props: AttestationLexicon.Props;
     linksType: AttestationLexicon.Links;
     strictProps: AttestationLexicon.StrictProps;
-    requiredProps: 'lexiconId';
+    requiredProps: 'entityId';
     apiName: 'AttestationLexicon';
-    description: 'A Kotoba S-form lexicon definition governing a specific attestation type (engine, frame, paint, electrical, vehicle lot, test record, silen mobility review).';
+    description: 'A lexicon entry that defines and validates a specific attestation type (engine, frame, paint, electrical, vehicle lot) used in the manufacturing quality assurance process.';
     displayName: 'Attestation Lexicon';
     icon: {
       type: 'blueprint';
@@ -139,18 +162,25 @@ export interface AttestationLexicon extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedLots: $ObjectMetadata.Link<VehicleLot, true>;
+      bindingBinder: $ObjectMetadata.Link<ProvenanceBinder, false>;
+      producingCells: $ObjectMetadata.Link<MotoBuildCell, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lexiconId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,6 +196,12 @@ export interface AttestationLexicon extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -178,15 +214,15 @@ export interface AttestationLexicon extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsImmutable'
+       *   display name: 'IsWireMirrored'
        */
-      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isWireMirrored: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LexiconId'
+       *   display name: 'LastValidated'
        */
-      lexiconId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      lastValidated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +232,15 @@ export interface AttestationLexicon extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SchemaVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,13 +256,13 @@ export interface AttestationLexicon extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WireFormat'
+       *   display name: 'WireSchemaVersion'
        */
-      wireFormat: $PropertyDef<'string', 'nullable', 'single'>;
+      wireSchemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.AttestationLexicon';
     status: 'ACTIVE';
-    titleProperty: 'lexiconId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +272,7 @@ export const AttestationLexicon = {
   type: 'object',
   apiName: 'AttestationLexicon',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lexiconId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.AttestationLexicon',

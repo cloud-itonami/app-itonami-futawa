@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace releaseVehicleLot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cellId: {
-      displayName: 'CellId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -26,7 +26,7 @@ export namespace releaseVehicleLot {
     displacementCc: {
       displayName: 'DisplacementCc';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     egressPermitted: {
@@ -34,6 +34,12 @@ export namespace releaseVehicleLot {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -53,23 +59,17 @@ export namespace releaseVehicleLot {
       nullable: false;
       type: 'boolean';
     };
-    lexiconId: {
-      displayName: 'LexiconId';
+    lotNumber: {
+      displayName: 'LotNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
-    };
-    lotId: {
-      displayName: 'LotId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    lotSize: {
-      displayName: 'LotSize';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     releasedAt: {
       displayName: 'ReleasedAt';
@@ -77,11 +77,17 @@ export namespace releaseVehicleLot {
       nullable: true;
       type: 'timestamp';
     };
-    reviewId: {
-      displayName: 'ReviewId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    unitCount: {
+      displayName: 'UnitCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,16 +104,18 @@ export namespace releaseVehicleLot {
   };
 
   /**
-   * Marks a vehicle lot as released for delivery after all attestation and review gates have passed.
+   * Releases a completed vehicle lot for distribution after all attestations and reviews are satisfied.
    */
   export interface Params {
-    readonly cellId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly displacementCc: ActionParam.PrimitiveType<'integer'>;
+    readonly displacementCc?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -115,15 +123,15 @@ export namespace releaseVehicleLot {
 
     readonly isReleased: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lexiconId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly lotNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly lotId: ActionParam.PrimitiveType<'string'>;
-
-    readonly lotSize: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly releasedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly reviewId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unitCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +141,7 @@ export namespace releaseVehicleLot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a vehicle lot as released for delivery after all attestation and review gates have passed.
+     * Releases a completed vehicle lot for distribution after all attestations and reviews are satisfied.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: releaseVehicleLot.Params,
@@ -148,31 +156,32 @@ export namespace releaseVehicleLot {
 }
 
 /**
- * Marks a vehicle lot as released for delivery after all attestation and review gates have passed.
+ * Releases a completed vehicle lot for distribution after all attestations and reviews are satisfied.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [cellId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} displacementCc
+ * @param {ActionParam.PrimitiveType<"integer">} [displacementCc]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isReleased
- * @param {ActionParam.PrimitiveType<"string">} [lexiconId]
- * @param {ActionParam.PrimitiveType<"string">} lotId
- * @param {ActionParam.PrimitiveType<"integer">} lotSize
+ * @param {ActionParam.PrimitiveType<"string">} lotNumber
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [releasedAt]
- * @param {ActionParam.PrimitiveType<"string">} [reviewId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} unitCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface releaseVehicleLot extends ActionDefinition<releaseVehicleLot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'releaseVehicleLot';
-    description: 'Marks a vehicle lot as released for delivery after all attestation and review gates have passed.';
+    description: 'Releases a completed vehicle lot for distribution after all attestations and reviews are satisfied.';
     displayName: 'Release Vehicle Lot';
     modifiedEntities: {
       VehicleLot: {
