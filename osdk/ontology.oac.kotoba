@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-futawa")
   (:iri-base "https://itonami.cloud/ns/futawa-moto-manufacturing#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :futawa-moto-manufacturing/MotoBuildCell
     (:extends [:kotoba/Resource])
-    (:implements [:futawa-moto-manufacturing/DomainGovernedArtifact])
-    (:primary-key :futawa-moto-manufacturing/cellId)
-    (:required [:futawa-moto-manufacturing/cellId :futawa-moto-manufacturing/cellName :futawa-moto-manufacturing/sequenceOrder :futawa-moto-manufacturing/isActive :futawa-moto-manufacturing/lastCalibration :futawa-moto-manufacturing/partId])
-    (:invariant "chainDepth must equal the count of MotoBuildCells linked to the lot; isVerified must be true before isReleased on VehicleLot.")
-    (:meaning "Enforces that every VehicleLot has a complete ProvenanceBinder chain covering all MotoBuildCells in sequence order."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :futawa-moto-manufacturing/entityId)
+    (:required [:futawa-moto-manufacturing/entityId :futawa-moto-manufacturing/cellName :futawa-moto-manufacturing/cellSequence :futawa-moto-manufacturing/isOperational :futawa-moto-manufacturing/lastCalibration :futawa-moto-manufacturing/throughputRate])
+    (:invariant "A MotoBuildCell must have isOperational set to true before any AttestationLexicon can be linked via cellProducesAttestation.")
+    (:meaning "Governs the state transitions of a MotoBuildCell from registration through calibration to operational status."))
 
   (class :futawa-moto-manufacturing/AttestationLexicon
     (:extends [:kotoba/Resource])
-    (:implements [:futawa-moto-manufacturing/DomainGovernedArtifact])
-    (:primary-key :futawa-moto-manufacturing/lexiconId)
-    (:required [:futawa-moto-manufacturing/lexiconId :futawa-moto-manufacturing/lexiconName :futawa-moto-manufacturing/wireFormat :futawa-moto-manufacturing/schemaVersion :futawa-moto-manufacturing/isImmutable])
-    (:invariant "VehicleLot.isReleased is true only if at least one linked SilenMobilityReview has isCompliant=true and reviewStatus='approved'.")
-    (:meaning "Guards the release of a VehicleLot by requiring a passing SilenMobilityReview."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :futawa-moto-manufacturing/entityId)
+    (:required [:futawa-moto-manufacturing/entityId :futawa-moto-manufacturing/lexiconName :futawa-moto-manufacturing/wireSchemaVersion :futawa-moto-manufacturing/isWireMirrored :futawa-moto-manufacturing/lastValidated])
+    (:invariant "A ProvenanceBinder cannot be sealed (isSealed=true) unless all bound AttestationLexicons have non-null validationDigest values.")
+    (:meaning "Ensures that every AttestationLexicon bound in a ProvenanceBinder has a valid validationDigest and isWireMirrored status."))
 
   (class :futawa-moto-manufacturing/PartsCatalogEntry
     (:extends [:kotoba/Resource])
-    (:implements [:futawa-moto-manufacturing/DomainGovernedArtifact])
-    (:primary-key :futawa-moto-manufacturing/partId)
-    (:required [:futawa-moto-manufacturing/partId :futawa-moto-manufacturing/partName :futawa-moto-manufacturing/unitWeightGrams :futawa-moto-manufacturing/isStockItem :futawa-moto-manufacturing/catalogedAt])
-    (:invariant "If isImmutable=true, no property changes are permitted; schemaVersion must not be altered.")
-    (:meaning "Prevents mutation of an AttestationLexicon once it has been referenced by any VehicleLot."))
-
-  (class :futawa-moto-manufacturing/VehicleLot
-    (:extends [:kotoba/Resource])
-    (:implements [:futawa-moto-manufacturing/DomainGovernedArtifact])
-    (:primary-key :futawa-moto-manufacturing/lotId)
-    (:required [:futawa-moto-manufacturing/lotId :futawa-moto-manufacturing/lotSize :futawa-moto-manufacturing/displacementCc :futawa-moto-manufacturing/isReleased :futawa-moto-manufacturing/releasedAt :futawa-moto-manufacturing/cellId :futawa-moto-manufacturing/lexiconId :futawa-moto-manufacturing/reviewId])
-    (:invariant "lastCalibration must be within 90 days of the lot's releasedAt timestamp.")
-    (:meaning "Ensures that a MotoBuildCell cannot produce a VehicleLot if its calibration is stale."))
-
-  (class :futawa-moto-manufacturing/SilenMobilityReview
-    (:extends [:kotoba/Resource])
-    (:implements [:futawa-moto-manufacturing/DomainGovernedArtifact])
-    (:primary-key :futawa-moto-manufacturing/reviewId)
-    (:required [:futawa-moto-manufacturing/reviewId :futawa-moto-manufacturing/reviewStatus :futawa-moto-manufacturing/noiseDbRating :futawa-moto-manufacturing/isCompliant :futawa-moto-manufacturing/reviewedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A regulatory or internal review record for silen (silent/low-noise) mobility compliance of a motorcycle model."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :futawa-moto-manufacturing/entityId)
+    (:required [:futawa-moto-manufacturing/entityId :futawa-moto-manufacturing/partNumber :futawa-moto-manufacturing/partDescription :futawa-moto-manufacturing/unitWeightKg :futawa-moto-manufacturing/isCataloged :futawa-moto-manufacturing/catalogedAt])
+    (:invariant "A PartsCatalogEntry must have isCataloged=true and a non-null catalogedAt timestamp before being bound to a ProvenanceBinder.")
+    (:meaning "Enforces that every PartsCatalogEntry referenced in a ProvenanceBinder is in isCataloged=true state."))
 
   (class :futawa-moto-manufacturing/ProvenanceBinder
     (:extends [:kotoba/Resource])
-    (:implements [:futawa-moto-manufacturing/DomainGovernedArtifact])
-    (:primary-key :futawa-moto-manufacturing/binderId)
-    (:required [:futawa-moto-manufacturing/binderId :futawa-moto-manufacturing/chainDepth :futawa-moto-manufacturing/isVerified :futawa-moto-manufacturing/sealedAt :futawa-moto-manufacturing/didAnchor :futawa-moto-manufacturing/lotId])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :futawa-moto-manufacturing/entityId)
+    (:required [:futawa-moto-manufacturing/entityId :futawa-moto-manufacturing/binderDigest :futawa-moto-manufacturing/isSealed :futawa-moto-manufacturing/sealedAt :futawa-moto-manufacturing/chainLength])
+    (:invariant "A VehicleLot cannot have isReleased=true unless a linked SilenMobilityReview has isApproved=true and a linked ProvenanceBinder has isSealed=")
+    (:meaning "Gates the release of a VehicleLot behind silen mobility review approval and provenance binder completion."))
+
+  (class :futawa-moto-manufacturing/SilenMobilityReview
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :futawa-moto-manufacturing/entityId)
+    (:required [:futawa-moto-manufacturing/entityId :futawa-moto-manufacturing/reviewStatus :futawa-moto-manufacturing/reviewerId :futawa-moto-manufacturing/complianceScore :futawa-moto-manufacturing/isApproved :futawa-moto-manufacturing/reviewedAt])
+    (:invariant "A ProvenanceBinder with egressPermitted=false must not have any linked VehicleLot with isReleased=true.")
+    (:meaning "Enforces Green-Cross ADR-2608130100 egress policy on provenance artifacts."))
+
+  (class :futawa-moto-manufacturing/VehicleLot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :futawa-moto-manufacturing/entityId)
+    (:required [:futawa-moto-manufacturing/entityId :futawa-moto-manufacturing/lotNumber :futawa-moto-manufacturing/unitCount :futawa-moto-manufacturing/isReleased :futawa-moto-manufacturing/releasedAt :futawa-moto-manufacturing/displacementCc])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A provenance record that chains attestation artifacts across manufacturing cells for traceability."))
+    (:meaning "A production lot of motorcycles that have completed manufacturing, passed attestation, and are eligible for release to distribution."))
 
-  (relation :futawa-moto-manufacturing/cellProducesLot
+  (relation :futawa-moto-manufacturing/cellProducesAttestation
     (:from :futawa-moto-manufacturing/MotoBuildCell)
-    (:to :futawa-moto-manufacturing/VehicleLot)
-    (:foreign-key :futawa-moto-manufacturing/cellId))
+    (:to :futawa-moto-manufacturing/AttestationLexicon)
+    (:foreign-key :futawa-moto-manufacturing/entityId))
 
-  (relation :futawa-moto-manufacturing/lotBindsProvenance
-    (:from :futawa-moto-manufacturing/VehicleLot)
-    (:to :futawa-moto-manufacturing/ProvenanceBinder)
-    (:foreign-key :futawa-moto-manufacturing/lotId))
+  (relation :futawa-moto-manufacturing/binderBindsLexicon
+    (:from :futawa-moto-manufacturing/ProvenanceBinder)
+    (:to :futawa-moto-manufacturing/AttestationLexicon)
+    (:foreign-key :futawa-moto-manufacturing/entityId))
 
-  (relation :futawa-moto-manufacturing/lexiconGovernsLot
-    (:from :futawa-moto-manufacturing/AttestationLexicon)
-    (:to :futawa-moto-manufacturing/VehicleLot)
-    (:foreign-key :futawa-moto-manufacturing/lexiconId))
+  (relation :futawa-moto-manufacturing/binderBindsPart
+    (:from :futawa-moto-manufacturing/ProvenanceBinder)
+    (:to :futawa-moto-manufacturing/PartsCatalogEntry)
+    (:foreign-key :futawa-moto-manufacturing/entityId))
 
-  (relation :futawa-moto-manufacturing/catalogPartFeedsCell
-    (:from :futawa-moto-manufacturing/PartsCatalogEntry)
-    (:to :futawa-moto-manufacturing/MotoBuildCell)
-    (:foreign-key :futawa-moto-manufacturing/partId))
-
-  (relation :futawa-moto-manufacturing/reviewCertifiesLot
+  (relation :futawa-moto-manufacturing/reviewCoversLot
     (:from :futawa-moto-manufacturing/SilenMobilityReview)
     (:to :futawa-moto-manufacturing/VehicleLot)
-    (:foreign-key :futawa-moto-manufacturing/reviewId))
+    (:foreign-key :futawa-moto-manufacturing/entityId))
+
+  (relation :futawa-moto-manufacturing/lotContainsParts
+    (:from :futawa-moto-manufacturing/VehicleLot)
+    (:to :futawa-moto-manufacturing/PartsCatalogEntry)
+    (:foreign-key :futawa-moto-manufacturing/entityId))
+
+  (cross-relation :futawa-moto-manufacturing/futawaMotoManufacturingToRepositoryAnchor
+    (:from :futawa-moto-manufacturing/MotoBuildCell)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :futawa-moto-manufacturing/repositoryAnchorId))
+
+  (cross-relation :futawa-moto-manufacturing/futawaMotoManufacturingToCanonicalParent
+    (:from :futawa-moto-manufacturing/MotoBuildCell)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :futawa-moto-manufacturing/canonicalTargetId))
 
   (action :futawa-moto-manufacturing/register-build-cell
     (:target :futawa-moto-manufacturing/MotoBuildCell)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new manufacturing cell in the assembly pipeline with sequence ordering and calibration metadata."))
-
-  (action :futawa-moto-manufacturing/seal-provenance-binder
-    (:target :futawa-moto-manufacturing/ProvenanceBinder)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Seals a provenance binder for immutability, anchoring it to a DID and marking it cryptographically verified."))
-
-  (action :futawa-moto-manufacturing/release-vehicle-lot
-    (:target :futawa-moto-manufacturing/VehicleLot)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a vehicle lot as released for delivery after all attestation and review gates have passed."))
-
-  (action :futawa-moto-manufacturing/approve-silen-review
-    (:target :futawa-moto-manufacturing/SilenMobilityReview)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Approves a silen mobility review when noise and compliance thresholds are met."))
+    (:meaning "Registers a new manufacturing cell in the production pipeline with calibration and throughput parameters."))
 
   (action :futawa-moto-manufacturing/catalog-new-part
     (:target :futawa-moto-manufacturing/PartsCatalogEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Adds a new part or sub-assembly to the futawa parts catalog with weight and sourcing metadata."))
+    (:meaning "Adds a new component or subassembly to the parts catalog with weight and specification data."))
+
+  (action :futawa-moto-manufacturing/seal-provenance-binder
+    (:target :futawa-moto-manufacturing/ProvenanceBinder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seals the provenance binder, computing the SHA-256 digest and marking the record as immutable."))
+
+  (action :futawa-moto-manufacturing/approve-silen-review
+    (:target :futawa-moto-manufacturing/SilenMobilityReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a silen mobility review, setting compliance status and recording the reviewing authority."))
+
+  (action :futawa-moto-manufacturing/release-vehicle-lot
+    (:target :futawa-moto-manufacturing/VehicleLot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Releases a completed vehicle lot for distribution after all attestations and reviews are satisfied."))
 
 )

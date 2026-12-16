@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace catalogNewPart {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     catalogedAt: {
       displayName: 'CatalogedAt';
       multiplicity: false;
@@ -29,6 +35,12 @@ export namespace catalogNewPart {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -41,26 +53,38 @@ export namespace catalogNewPart {
       nullable: false;
       type: 'string';
     };
-    isStockItem: {
-      displayName: 'IsStockItem';
+    isCataloged: {
+      displayName: 'IsCataloged';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    partId: {
-      displayName: 'PartId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    partDescription: {
+      displayName: 'PartDescription';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    partName: {
-      displayName: 'PartName';
+    partNumber: {
+      displayName: 'PartNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    unitWeightGrams: {
-      displayName: 'UnitWeightGrams';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    unitWeightKg: {
+      displayName: 'UnitWeightKg';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -80,26 +104,34 @@ export namespace catalogNewPart {
   };
 
   /**
-   * Adds a new part or sub-assembly to the futawa parts catalog with weight and sourcing metadata.
+   * Adds a new component or subassembly to the parts catalog with weight and specification data.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly catalogedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isStockItem: ActionParam.PrimitiveType<'boolean'>;
+    readonly isCataloged?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly partId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly partName: ActionParam.PrimitiveType<'string'>;
+    readonly partDescription: ActionParam.PrimitiveType<'string'>;
 
-    readonly unitWeightGrams: ActionParam.PrimitiveType<'double'>;
+    readonly partNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unitWeightKg: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace catalogNewPart {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Adds a new part or sub-assembly to the futawa parts catalog with weight and sourcing metadata.
+     * Adds a new component or subassembly to the parts catalog with weight and specification data.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: catalogNewPart.Params,
@@ -124,28 +156,32 @@ export namespace catalogNewPart {
 }
 
 /**
- * Adds a new part or sub-assembly to the futawa parts catalog with weight and sourcing metadata.
+ * Adds a new component or subassembly to the parts catalog with weight and specification data.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [catalogedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isStockItem
- * @param {ActionParam.PrimitiveType<"string">} partId
- * @param {ActionParam.PrimitiveType<"string">} partName
- * @param {ActionParam.PrimitiveType<"double">} unitWeightGrams
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCataloged]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} partDescription
+ * @param {ActionParam.PrimitiveType<"string">} partNumber
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} unitWeightKg
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface catalogNewPart extends ActionDefinition<catalogNewPart.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'catalogNewPart';
-    description: 'Adds a new part or sub-assembly to the futawa parts catalog with weight and sourcing metadata.';
+    description: 'Adds a new component or subassembly to the parts catalog with weight and specification data.';
     displayName: 'Catalog New Part';
     modifiedEntities: {
       PartsCatalogEntry: {

@@ -17,23 +17,39 @@ import type {
 
 export namespace SilenMobilityReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'complianceScore'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'noiseDbRating'
+    | 'isApproved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewedAt'
-    | 'reviewId'
+    | 'reviewerId'
     | 'reviewStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly certifiedLots: VehicleLot.ObjectSet;
+    readonly coveredLots: VehicleLot.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplianceScore'
+     */
+    readonly complianceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -49,6 +65,12 @@ export namespace SilenMobilityReview {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -61,15 +83,21 @@ export namespace SilenMobilityReview {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'IsApproved'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NoiseDbRating'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly noiseDbRating: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +107,9 @@ export namespace SilenMobilityReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'ReviewerId'
      */
-    readonly reviewId: $PropType['string'];
+    readonly reviewerId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +149,16 @@ export interface SilenMobilityReview extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SilenMobilityReview';
-  primaryKeyApiName: 'reviewId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SilenMobilityReview.ObjectSet;
     props: SilenMobilityReview.Props;
     linksType: SilenMobilityReview.Links;
     strictProps: SilenMobilityReview.StrictProps;
-    requiredProps: 'reviewId';
+    requiredProps: 'entityId';
     apiName: 'SilenMobilityReview';
-    description: 'A regulatory or internal review record for silen (silent/low-noise) mobility compliance of a motorcycle model.';
+    description: 'A governance review record for adherent personal mobility compliance, evaluating whether a motorcycle design meets Tier-B regulatory and safety standards.';
     displayName: 'Silen Mobility Review';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,30 @@ export interface SilenMobilityReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certifiedLots: $ObjectMetadata.Link<VehicleLot, true>;
+      coveredLots: $ObjectMetadata.Link<VehicleLot, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'reviewId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplianceScore'
+       */
+      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,6 +206,12 @@ export interface SilenMobilityReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -178,15 +224,21 @@ export interface SilenMobilityReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'IsApproved'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NoiseDbRating'
+       *   display name: 'OntologyVerificationState'
        */
-      noiseDbRating: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +248,9 @@ export interface SilenMobilityReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'ReviewerId'
        */
-      reviewId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +272,7 @@ export interface SilenMobilityReview extends $ObjectTypeDefinition {
     };
     rid: 'ri.SilenMobilityReview';
     status: 'ACTIVE';
-    titleProperty: 'reviewId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +282,7 @@ export const SilenMobilityReview = {
   type: 'object',
   apiName: 'SilenMobilityReview',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'reviewId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SilenMobilityReview',

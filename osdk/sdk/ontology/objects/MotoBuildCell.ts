@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VehicleLot } from './VehicleLot.js';
-import type { PartsCatalogEntry } from './PartsCatalogEntry.js';
+import type { AttestationLexicon } from './AttestationLexicon.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +19,47 @@ import type {
 
 export namespace MotoBuildCell {
   export type PropertyKeys =
-    | 'cellId'
+    | 'canonicalTargetId'
     | 'cellName'
+    | 'cellSequence'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isOperational'
     | 'lastCalibration'
-    | 'partId'
-    | 'sequenceOrder'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'throughputRate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producedLots: VehicleLot.ObjectSet;
-    readonly sourcePart: $SingleLinkAccessor<PartsCatalogEntry>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly producedAttestations: AttestationLexicon.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CellName'
      */
     readonly cellName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CellSequence'
+     */
+    readonly cellSequence: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +75,12 @@ export namespace MotoBuildCell {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,9 +93,9 @@ export namespace MotoBuildCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsOperational'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isOperational: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +105,21 @@ export namespace MotoBuildCell {
     /**
      *   property status: active
      *
-     *   display name: 'PartId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly partId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ThroughputRate'
+     */
+    readonly throughputRate: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -130,17 +153,17 @@ export interface MotoBuildCell extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MotoBuildCell';
-  primaryKeyApiName: 'cellId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MotoBuildCell.ObjectSet;
     props: MotoBuildCell.Props;
     linksType: MotoBuildCell.Links;
     strictProps: MotoBuildCell.StrictProps;
-    requiredProps: 'cellId';
+    requiredProps: 'entityId';
     apiName: 'MotoBuildCell';
-    description: 'A named production cell in the motorcycle assembly pipeline (frame welding, drivetrain, electrical harness, suspension/brake, paint, final assembly, dyno/road test).';
-    displayName: 'Manufacturing Cell';
+    description: 'A manufacturing cell representing a discrete assembly stage in the motorcycle production pipeline, from frame welding through final assembly and dyno/road testing.';
+    displayName: 'Motorcycle Build Cell';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +171,38 @@ export interface MotoBuildCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedLots: $ObjectMetadata.Link<VehicleLot, true>;
-      sourcePart: $ObjectMetadata.Link<PartsCatalogEntry, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      producedAttestations: $ObjectMetadata.Link<AttestationLexicon, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'cellId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CellName'
        */
       cellName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CellSequence'
+       */
+      cellSequence: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +218,12 @@ export interface MotoBuildCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,9 +236,9 @@ export interface MotoBuildCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsOperational'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +248,21 @@ export interface MotoBuildCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PartId'
+       *   display name: 'OntologyVerificationState'
        */
-      partId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'RepositoryAnchorId'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ThroughputRate'
+       */
+      throughputRate: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +278,7 @@ export interface MotoBuildCell extends $ObjectTypeDefinition {
     };
     rid: 'ri.MotoBuildCell';
     status: 'ACTIVE';
-    titleProperty: 'cellId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +288,7 @@ export const MotoBuildCell = {
   type: 'object',
   apiName: 'MotoBuildCell',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'cellId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MotoBuildCell',

@@ -1,10 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MotoBuildCell } from './MotoBuildCell.js';
-import type { ProvenanceBinder } from './ProvenanceBinder.js';
-import type { AttestationLexicon } from './AttestationLexicon.js';
 import type { SilenMobilityReview } from './SilenMobilityReview.js';
+import type { PartsCatalogEntry } from './PartsCatalogEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,35 +18,34 @@ import type {
 
 export namespace VehicleLot {
   export type PropertyKeys =
-    | 'cellId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displacementCc'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isReleased'
-    | 'lexiconId'
-    | 'lotId'
-    | 'lotSize'
+    | 'lotNumber'
+    | 'ontologyVerificationState'
     | 'releasedAt'
-    | 'reviewId'
+    | 'repositoryAnchorId'
+    | 'unitCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly certifyingReview: $SingleLinkAccessor<SilenMobilityReview>;
-    readonly governingLexicon: $SingleLinkAccessor<AttestationLexicon>;
-    readonly producingCell: $SingleLinkAccessor<MotoBuildCell>;
-    readonly provenanceBinders: ProvenanceBinder.ObjectSet;
+    readonly containedParts: PartsCatalogEntry.ObjectSet;
+    readonly reviewingRecord: $SingleLinkAccessor<SilenMobilityReview>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CellId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cellId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,6 +67,12 @@ export namespace VehicleLot {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -88,21 +91,15 @@ export namespace VehicleLot {
     /**
      *   property status: active
      *
-     *   display name: 'LexiconId'
+     *   display name: 'LotNumber'
      */
-    readonly lexiconId: $PropType['string'] | undefined;
+    readonly lotNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lotId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'LotSize'
-     */
-    readonly lotSize: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,9 +109,15 @@ export namespace VehicleLot {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnitCount'
+     */
+    readonly unitCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -148,16 +151,16 @@ export interface VehicleLot extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'VehicleLot';
-  primaryKeyApiName: 'lotId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: VehicleLot.ObjectSet;
     props: VehicleLot.Props;
     linksType: VehicleLot.Links;
     strictProps: VehicleLot.StrictProps;
-    requiredProps: 'lotId';
+    requiredProps: 'entityId';
     apiName: 'VehicleLot';
-    description: 'A production lot of motorcycles sharing a common build configuration and attestation bundle.';
+    description: 'A production lot of motorcycles that have completed manufacturing, passed attestation, and are eligible for release to distribution.';
     displayName: 'Vehicle Lot';
     icon: {
       type: 'blueprint';
@@ -166,27 +169,25 @@ export interface VehicleLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      certifyingReview: $ObjectMetadata.Link<SilenMobilityReview, false>;
-      governingLexicon: $ObjectMetadata.Link<AttestationLexicon, false>;
-      producingCell: $ObjectMetadata.Link<MotoBuildCell, false>;
-      provenanceBinders: $ObjectMetadata.Link<ProvenanceBinder, true>;
+      containedParts: $ObjectMetadata.Link<PartsCatalogEntry, true>;
+      reviewingRecord: $ObjectMetadata.Link<SilenMobilityReview, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lotId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CellId'
+       *   display name: 'CanonicalTargetId'
        */
-      cellId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,6 +209,12 @@ export interface VehicleLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -226,21 +233,15 @@ export interface VehicleLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LexiconId'
+       *   display name: 'LotNumber'
        */
-      lexiconId: $PropertyDef<'string', 'nullable', 'single'>;
+      lotNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotId'
+       *   display name: 'OntologyVerificationState'
        */
-      lotId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LotSize'
-       */
-      lotSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -250,9 +251,15 @@ export interface VehicleLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewId'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnitCount'
+       */
+      unitCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -268,7 +275,7 @@ export interface VehicleLot extends $ObjectTypeDefinition {
     };
     rid: 'ri.VehicleLot';
     status: 'ACTIVE';
-    titleProperty: 'lotId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -278,7 +285,7 @@ export const VehicleLot = {
   type: 'object',
   apiName: 'VehicleLot',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lotId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.VehicleLot',

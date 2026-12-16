@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MotoBuildCell } from './MotoBuildCell.js';
+import type { ProvenanceBinder } from './ProvenanceBinder.js';
+import type { VehicleLot } from './VehicleLot.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,34 @@ import type {
 
 export namespace PartsCatalogEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'catalogedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isStockItem'
-    | 'partId'
-    | 'partName'
-    | 'unitWeightGrams'
+    | 'isCataloged'
+    | 'ontologyVerificationState'
+    | 'partDescription'
+    | 'partNumber'
+    | 'repositoryAnchorId'
+    | 'unitWeightKg'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly feedsCells: MotoBuildCell.ObjectSet;
+    readonly bindingBinder: $SingleLinkAccessor<ProvenanceBinder>;
+    readonly containingLot: $SingleLinkAccessor<VehicleLot>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,6 +67,12 @@ export namespace PartsCatalogEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -67,27 +85,39 @@ export namespace PartsCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IsStockItem'
+     *   display name: 'IsCataloged'
      */
-    readonly isStockItem: $PropType['boolean'] | undefined;
+    readonly isCataloged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PartId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly partId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PartName'
+     *   display name: 'PartDescription'
      */
-    readonly partName: $PropType['string'] | undefined;
+    readonly partDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitWeightGrams'
+     *   display name: 'PartNumber'
      */
-    readonly unitWeightGrams: $PropType['double'] | undefined;
+    readonly partNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnitWeightKg'
+     */
+    readonly unitWeightKg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +151,16 @@ export interface PartsCatalogEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PartsCatalogEntry';
-  primaryKeyApiName: 'partId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PartsCatalogEntry.ObjectSet;
     props: PartsCatalogEntry.Props;
     linksType: PartsCatalogEntry.Links;
     strictProps: PartsCatalogEntry.StrictProps;
-    requiredProps: 'partId';
+    requiredProps: 'entityId';
     apiName: 'PartsCatalogEntry';
-    description: 'A single part or sub-assembly record in the futawa parts catalog with sourcing and specification metadata.';
+    description: 'A catalog entry for a motorcycle component or subassembly, tracking provenance, specifications, and supply chain status.';
     displayName: 'Parts Catalog Entry';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,25 @@ export interface PartsCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      feedsCells: $ObjectMetadata.Link<MotoBuildCell, true>;
+      bindingBinder: $ObjectMetadata.Link<ProvenanceBinder, false>;
+      containingLot: $ObjectMetadata.Link<VehicleLot, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'partId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,6 +209,12 @@ export interface PartsCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -184,27 +227,39 @@ export interface PartsCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsStockItem'
+       *   display name: 'IsCataloged'
        */
-      isStockItem: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCataloged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartId'
+       *   display name: 'OntologyVerificationState'
        */
-      partId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartName'
+       *   display name: 'PartDescription'
        */
-      partName: $PropertyDef<'string', 'nullable', 'single'>;
+      partDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitWeightGrams'
+       *   display name: 'PartNumber'
        */
-      unitWeightGrams: $PropertyDef<'double', 'nullable', 'single'>;
+      partNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnitWeightKg'
+       */
+      unitWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +275,7 @@ export interface PartsCatalogEntry extends $ObjectTypeDefinition {
     };
     rid: 'ri.PartsCatalogEntry';
     status: 'ACTIVE';
-    titleProperty: 'partId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +285,7 @@ export const PartsCatalogEntry = {
   type: 'object',
   apiName: 'PartsCatalogEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'partId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PartsCatalogEntry',

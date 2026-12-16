@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VehicleLot } from './VehicleLot.js';
+import type { AttestationLexicon } from './AttestationLexicon.js';
+import type { PartsCatalogEntry } from './PartsCatalogEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +18,45 @@ import type {
 
 export namespace ProvenanceBinder {
   export type PropertyKeys =
-    | 'binderId'
-    | 'chainDepth'
+    | 'binderDigest'
+    | 'canonicalTargetId'
+    | 'chainLength'
     | 'createdAt'
-    | 'didAnchor'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'lotId'
+    | 'isSealed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sealedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly boundLot: $SingleLinkAccessor<VehicleLot>;
+    readonly boundLexicons: AttestationLexicon.ObjectSet;
+    readonly boundParts: PartsCatalogEntry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BinderId'
+     *   display name: 'BinderDigest'
      */
-    readonly binderId: $PropType['string'];
+    readonly binderDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChainDepth'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chainDepth: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChainLength'
+     */
+    readonly chainLength: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +66,15 @@ export namespace ProvenanceBinder {
     /**
      *   property status: active
      *
-     *   display name: 'DidAnchor'
-     */
-    readonly didAnchor: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,15 +90,21 @@ export namespace ProvenanceBinder {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsSealed'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isSealed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LotId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lotId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +144,16 @@ export interface ProvenanceBinder extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ProvenanceBinder';
-  primaryKeyApiName: 'binderId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ProvenanceBinder.ObjectSet;
     props: ProvenanceBinder.Props;
     linksType: ProvenanceBinder.Links;
     strictProps: ProvenanceBinder.StrictProps;
-    requiredProps: 'binderId';
+    requiredProps: 'entityId';
     apiName: 'ProvenanceBinder';
-    description: 'A provenance record that chains attestation artifacts across manufacturing cells for traceability.';
+    description: 'A sealed provenance record that binds attestation lexicons, parts catalog entries, and build cell outputs into a verifiable chain of custody for a manufactured motorcycle.';
     displayName: 'Provenance Binder';
     icon: {
       type: 'blueprint';
@@ -146,30 +162,37 @@ export interface ProvenanceBinder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      boundLot: $ObjectMetadata.Link<VehicleLot, false>;
+      boundLexicons: $ObjectMetadata.Link<AttestationLexicon, true>;
+      boundParts: $ObjectMetadata.Link<PartsCatalogEntry, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'binderId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BinderId'
+       *   display name: 'BinderDigest'
        */
-      binderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      binderDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChainDepth'
+       *   display name: 'CanonicalTargetId'
        */
-      chainDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChainLength'
+       */
+      chainLength: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +202,15 @@ export interface ProvenanceBinder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DidAnchor'
-       */
-      didAnchor: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +226,21 @@ export interface ProvenanceBinder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsSealed'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isSealed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotId'
+       *   display name: 'OntologyVerificationState'
        */
-      lotId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +262,7 @@ export interface ProvenanceBinder extends $ObjectTypeDefinition {
     };
     rid: 'ri.ProvenanceBinder';
     status: 'ACTIVE';
-    titleProperty: 'binderId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +272,7 @@ export const ProvenanceBinder = {
   type: 'object',
   apiName: 'ProvenanceBinder',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'binderId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ProvenanceBinder',
